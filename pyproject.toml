@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clinical-guideline-rag"
+version = "0.1.0"
+description = "RAG bot answering physician queries with citations from PDF clinical guidelines"
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "chromadb>=0.5.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "sentence-transformers>=3.0.0",
+    "ollama>=0.4.0",
+    "rank-bm25>=0.2.2",
+    "onnxruntime-gpu>=1.18.0",
+    "openai>=1.0.0",
+    "pytest>=8.0.0",
+    "pandas>=2.0.0",
+]
+dynamic = ["version"]
+
+[tool.hatch.version]
+path = "src/clinical_guideline_rag/__init__.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[project.scripts]
+clinical-rag = "clinical_guideline_rag.cli:main"

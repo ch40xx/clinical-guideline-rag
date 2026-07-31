@@ -1,0 +1,104 @@
+{
+  "queries": [
+    {
+      "id": "afib-001",
+      "question": "What is the first-line anticoagulant for non-valvular atrial fibrillation?",
+      "auto_check": {
+        "expected_sources": ["ACCF_AFib_Guideline"],
+        "expected_sections": ["Anticoagulation"],
+        "min_citations": 1
+      },
+      "manual_ref": "DOACs (apixaban, rivaroxaban, edoxaban) are recommended over warfarin as first-line therapy for NVAF per ACC/AHA guidelines."
+    },
+    {
+      "id": "afib-002",
+      "question": "What is the target INR for warfarin therapy in atrial fibrillation?",
+      "auto_check": {
+        "expected_sources": ["ACCF_AFib_Guideline"],
+        "expected_sections": ["INR", "Anticoagulation"],
+        "min_citations": 1
+      },
+      "manual_ref": "INR 2.0-3.0 is the recommended target range for warfarin anticoagulation in AFib."
+    },
+    {
+      "id": "hypertension-001",
+      "question": "What is the target blood pressure for patients with hypertension and diabetes?",
+      "auto_check": {
+        "expected_sources": ["ACC_AHA_Hypertension"],
+        "expected_sections": ["Diabetes", "Target"],
+        "min_citations": 1
+      },
+      "manual_ref": "The ACC/AHA guidelines recommend a target systolic BP of <130 mmHg for patients with hypertension and diabetes."
+    },
+    {
+      "id": "diabetes-001",
+      "question": "What is the first-line pharmacologic therapy for type 2 diabetes?",
+      "auto_check": {
+        "expected_sources": ["ADA_Diabetes_Standards"],
+        "expected_sections": ["Pharmacologic"],
+        "min_citations": 1
+      },
+      "manual_ref": "Metformin is the recommended first-line pharmacologic agent for type 2 diabetes."
+    },
+    {
+      "id": "stroke-001",
+      "question": "What is the window for intravenous thrombolysis in acute ischemic stroke?",
+      "auto_check": {
+        "expected_sources": ["AHA_Stroke_2024"],
+        "expected_sections": ["Thrombolysis", "tPA"],
+        "min_citations": 1
+      },
+      "manual_ref": "IV tPA is recommended within 4.5 hours of symptom onset in eligible patients."
+    },
+    {
+      "id": "cholesterol-001",
+      "question": "When should statin therapy be initiated for primary prevention?",
+      "auto_check": {
+        "expected_sources": ["ACC_AHA_Cholesterol"],
+        "expected_sections": ["Primary Prevention"],
+        "min_citations": 1
+      },
+      "manual_ref": "Statins are recommended for primary prevention in patients aged 40-75 with LDL-C 70-189 mg/dL and a 10-year ASCVD risk >=7.5%."
+    },
+    {
+      "id": "copd-001",
+      "question": "What is the first-line bronchodilator for stable COPD?",
+      "auto_check": {
+        "expected_sources": ["GOLD_COPD_Report"],
+        "expected_sections": ["Bronchodilator", "Management"],
+        "min_citations": 1
+      },
+      "manual_ref": "Long-acting beta-agonists (LABA) and long-acting muscarinic antagonists (LAMA) are first-line bronchodilators for stable COPD, either alone or in combination."
+    },
+    {
+      "id": "afib-stroke-001",
+      "question": "In patients with atrial fibrillation and a history of stroke, which anticoagulant is preferred?",
+      "auto_check": {
+        "expected_sources": ["ACCF_AFib_Guideline", "AHA_Stroke_2024"],
+        "expected_sections": ["Anticoagulation", "Secondary Prevention"],
+        "min_citations": 2
+      },
+      "manual_ref": "DOACs are preferred over warfarin in AFib patients with prior stroke/TIA based on superior efficacy and safety profiles."
+    },
+    {
+      "id": "diabetes-ckd-001",
+      "question": "In T2DM patients with CKD, which agents are preferred after metformin?",
+      "auto_check": {
+        "expected_sources": ["ADA_Diabetes_Standards"],
+        "expected_sections": ["CKD", "Chronic Kidney Disease"],
+        "min_citations": 1
+      },
+      "manual_ref": "SGLT2 inhibitors (e.g., empagliflozin) and GLP-1 receptor agonists are preferred as second-line agents in T2DM with CKD."
+    },
+    {
+      "id": "hypertension-thiazide-001",
+      "question": "What is the role of thiazide diuretics in hypertension management?",
+      "auto_check": {
+        "expected_sources": ["ACC_AHA_Hypertension"],
+        "expected_sections": ["Thiazide", "Diuretic"],
+        "min_citations": 1
+      },
+      "manual_ref": "Thiazide diuretics are one of the first-line antihypertensive agents and are particularly effective in African American patients and those with salt-sensitive hypertension."
+    }
+  ]
+}
