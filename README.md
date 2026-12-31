@@ -65,7 +65,7 @@ clinical-rag ask "What is first-line for rate control in atrial fibrillation?"
 
 The first run downloads the search models (about 1.4 GB). The answer comes with a numbered list of the passages it was given.
 
-For real use, put your own guideline PDFs in `pdfs/` and run `clinical-rag ingest pdfs/`. No guidelines are included, because most are copyrighted. Adding a PDF again replaces the old copy.
+For real use, put your own guideline PDFs in `pdfs/` and run `clinical-rag ingest pdfs/`. No guidelines are included, because most are copyrighted. Adding a PDF again replaces the old copy. If a PDF has no readable text (a scan, for example), you get an error and any older copy stays.
 
 ## Commands
 

@@ -66,4 +66,15 @@ def test_bold_line_is_a_heading_and_mixed_lines_keep_all_their_text(tmp_path):
 
 def test_headings_of_the_same_level_are_not_nested(sample_pdf):
     sections = {c.section for c in chunk_pdf(parse_pdf(sample_pdf))}
-    assert "5.0 Rate Control" in sections
+    assert "ACCF Atrial Fibrillation Guideline | 5.0 Rate Control" in sections
+
+
+def test_bold_only_lines_are_not_lost(tmp_path):
+    doc = pymupdf.open()
+    doc.new_page().insert_htmlbox(
+        (50, 50, 500, 300),
+        "<p><b>Contraindications</b></p><p><b>Avoid in pregnancy</b></p><p>See below.</p><p><b>Stop if bleeding</b></p>",
+    )
+    doc.save(tmp_path / "bold.pdf")
+    text = " ".join(c.text for c in chunk_pdf(parse_pdf(str(tmp_path / "bold.pdf"))))
+    assert "Contraindications" in text and "Stop if bleeding" in text

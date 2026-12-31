@@ -28,7 +28,8 @@ def chunk_pdf(pdf: ParsedPDF) -> list[Chunk]:
         full_path = " | ".join(s.heading for s in section_path)
 
         # split section text into chunks
-        text_chunks = _split_text(section.text)
+        # a heading with nothing under it may be a one-line warning, so keep it as text
+        text_chunks = _split_text(section.text if section.text.strip() else section.heading)
         for i, t in enumerate(text_chunks):
             if not t.strip():
                 continue

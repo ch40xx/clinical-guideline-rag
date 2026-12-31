@@ -7,7 +7,7 @@ name = "clinical-guideline-rag"
 description = "RAG bot answering physician queries with citations from PDF clinical guidelines"
 requires-python = ">=3.11"
 dependencies = [
-    "pymupdf>=1.24.0",
+    "pymupdf>=1.24.3",
     "chromadb>=1.0.0",
     "click>=8.2.0",
     "rich>=13.0.0",
