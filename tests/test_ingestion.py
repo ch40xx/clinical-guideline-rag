@@ -1,3 +1,4 @@
+import pymupdf
 import pytest
 from pathlib import Path
 from src.clinical_guideline_rag.ingestion.parser import parse_pdf
@@ -47,3 +48,17 @@ def test_table_row_chunks_have_headers(sample_pdf):
         assert tr.table_caption is not None
         assert tr.table_row_idx is not None
         assert tr.table_headers is not None
+
+
+def test_bold_line_is_a_heading_and_mixed_lines_keep_all_their_text(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_htmlbox(
+        (50, 50, 500, 300),
+        "<p><b>Dosing</b></p><p><b>Apixaban</b> 5mg twice daily</p><p><i>Check renal function</i></p>",
+    )
+    doc.save(tmp_path / "mixed.pdf")
+    (section,) = parse_pdf(str(tmp_path / "mixed.pdf")).sections
+    assert section.heading == "Dosing"
+    assert "Apixaban 5mg twice daily" in section.text
+    assert "Check renal function" in section.text

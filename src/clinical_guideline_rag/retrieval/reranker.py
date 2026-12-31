@@ -4,7 +4,7 @@ from functools import lru_cache
 @lru_cache(maxsize=1)
 def _get_reranker():
     from sentence_transformers import CrossEncoder
-    return CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cuda")
+    return CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
 
 def rerank(query: str, results: list[dict], top_k: int = 5) -> list[dict]:

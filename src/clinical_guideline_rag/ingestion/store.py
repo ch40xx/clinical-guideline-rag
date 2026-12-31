@@ -1,5 +1,5 @@
 import chromadb
-from pathlib import Path
+from chromadb.errors import NotFoundError
 from .chunker import Chunk
 from .embedder import embed_texts
 
@@ -20,7 +20,7 @@ def index_chunks(chunks: list[Chunk], client: chromadb.PersistentClient) -> None
     # drop & rebuild
     try:
         client.delete_collection(collection_name)
-    except ValueError:
+    except NotFoundError:
         pass
 
     collection = client.create_collection(
@@ -64,5 +64,5 @@ def get_collection(source: str, client: chromadb.PersistentClient):
 def delete_source(source: str, client: chromadb.PersistentClient) -> None:
     try:
         client.delete_collection(f"{_COLLECTION_PREFIX}{source}")
-    except ValueError:
+    except NotFoundError:
         pass
