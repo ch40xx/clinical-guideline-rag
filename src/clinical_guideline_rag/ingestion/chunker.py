@@ -67,7 +67,8 @@ def chunk_pdf(pdf: ParsedPDF) -> list[Chunk]:
 def _update_section_path(section_path: list[ParsedSection], section: ParsedSection) -> None:
     while section_path and section_path[-1].level >= section.level:
         section_path.pop()
-    section_path.append(section)
+    if section.heading:  # text before the first heading has none
+        section_path.append(section)
 
 
 def _split_text(text: str) -> list[str]:

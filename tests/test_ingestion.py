@@ -78,3 +78,13 @@ def test_bold_only_lines_are_not_lost(tmp_path):
     doc.save(tmp_path / "bold.pdf")
     text = " ".join(c.text for c in chunk_pdf(parse_pdf(str(tmp_path / "bold.pdf"))))
     assert "Contraindications" in text and "Stop if bleeding" in text
+
+
+def test_text_before_the_first_heading_does_not_change_section_names(tmp_path):
+    doc = pymupdf.open()
+    doc.new_page().insert_htmlbox(
+        (50, 50, 500, 300), "<p>Published in 2024.</p><p><b>Overview</b></p><p>Rate control is first.</p>"
+    )
+    doc.save(tmp_path / "preamble.pdf")
+    chunks = chunk_pdf(parse_pdf(str(tmp_path / "preamble.pdf")))
+    assert [c.section for c in chunks] == ["", "Overview"]
