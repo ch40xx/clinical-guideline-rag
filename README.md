@@ -89,7 +89,7 @@ All optional, set as environment variables:
 | `CLINICAL_RAG_MODEL` | `phi4:14b-q4_K_M` | Ollama model name |
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama server address |
 | `OPENROUTER_API_KEY` | — | OpenRouter API key (required for openrouter provider) |
-| `OPENROUTER_MODEL` | `anthropic/claude-3.5-sonnet` | OpenRouter model name |
+| `OPENROUTER_MODEL` | `anthropic/claude-sonnet-5.6` | OpenRouter model name |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | OpenRouter API base URL |
 
 ### Use a hosted model instead of Ollama

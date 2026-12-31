@@ -21,11 +21,11 @@ CHUNK_OVERLAP = 150
 
 def chunk_pdf(pdf: ParsedPDF) -> list[Chunk]:
     chunks: list[Chunk] = []
-    section_path: list[str] = []
+    section_path: list[ParsedSection] = []
 
     for section in pdf.sections:
         _update_section_path(section_path, section)
-        full_path = " | ".join(section_path)
+        full_path = " | ".join(s.heading for s in section_path)
 
         # split section text into chunks
         text_chunks = _split_text(section.text)
@@ -63,13 +63,10 @@ def chunk_pdf(pdf: ParsedPDF) -> list[Chunk]:
     return chunks
 
 
-def _update_section_path(section_path: list[str], section: ParsedSection) -> None:
-    while section_path and len(section_path) > section.level:
+def _update_section_path(section_path: list[ParsedSection], section: ParsedSection) -> None:
+    while section_path and section_path[-1].level >= section.level:
         section_path.pop()
-    if section_path and len(section_path) == section.level:
-        section_path[-1] = section.heading
-    else:
-        section_path.append(section.heading)
+    section_path.append(section)
 
 
 def _split_text(text: str) -> list[str]:
