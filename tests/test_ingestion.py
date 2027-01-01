@@ -1,3 +1,4 @@
+import pymupdf
 import pytest
 from pathlib import Path
 from src.clinical_guideline_rag.ingestion.parser import parse_pdf
@@ -47,3 +48,43 @@ def test_table_row_chunks_have_headers(sample_pdf):
         assert tr.table_caption is not None
         assert tr.table_row_idx is not None
         assert tr.table_headers is not None
+
+
+def test_bold_line_is_a_heading_and_mixed_lines_keep_all_their_text(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_htmlbox(
+        (50, 50, 500, 300),
+        "<p><b>Dosing</b></p><p><b>Apixaban</b> 5mg twice daily</p><p><i>Check renal function</i></p>",
+    )
+    doc.save(tmp_path / "mixed.pdf")
+    (section,) = parse_pdf(str(tmp_path / "mixed.pdf")).sections
+    assert section.heading == "Dosing"
+    assert "Apixaban 5mg twice daily" in section.text
+    assert "Check renal function" in section.text
+
+
+def test_headings_of_the_same_level_are_not_nested(sample_pdf):
+    sections = {c.section for c in chunk_pdf(parse_pdf(sample_pdf))}
+    assert "ACCF Atrial Fibrillation Guideline | 5.0 Rate Control" in sections
+
+
+def test_bold_only_lines_are_not_lost(tmp_path):
+    doc = pymupdf.open()
+    doc.new_page().insert_htmlbox(
+        (50, 50, 500, 300),
+        "<p><b>Contraindications</b></p><p><b>Avoid in pregnancy</b></p><p>See below.</p><p><b>Stop if bleeding</b></p>",
+    )
+    doc.save(tmp_path / "bold.pdf")
+    text = " ".join(c.text for c in chunk_pdf(parse_pdf(str(tmp_path / "bold.pdf"))))
+    assert "Contraindications" in text and "Stop if bleeding" in text
+
+
+def test_text_before_the_first_heading_does_not_change_section_names(tmp_path):
+    doc = pymupdf.open()
+    doc.new_page().insert_htmlbox(
+        (50, 50, 500, 300), "<p>Published in 2024.</p><p><b>Overview</b></p><p>Rate control is first.</p>"
+    )
+    doc.save(tmp_path / "preamble.pdf")
+    chunks = chunk_pdf(parse_pdf(str(tmp_path / "preamble.pdf")))
+    assert [c.section for c in chunks] == ["", "Overview"]

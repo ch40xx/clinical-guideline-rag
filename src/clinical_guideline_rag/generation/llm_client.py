@@ -6,7 +6,7 @@ _DEFAULT_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 
 _OPENROUTER_BASE = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 _OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
-_OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet")
+_OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "anthropic/claude-sonnet-5.6")
 
 
 def generate(

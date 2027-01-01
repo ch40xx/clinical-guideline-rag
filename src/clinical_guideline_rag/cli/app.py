@@ -50,9 +50,16 @@ def ask(query: str, top_k: int, persist_dir: str, model: str | None, provider: s
 def ingest(path: str, persist_dir: str):
     """Ingest PDF(s) from a file or directory."""
     result = ingest_pipeline(path, persist_dir=persist_dir)
+    unreadable = False
     for item in result["ingested"]:
+        if not item["chunks"]:
+            unreadable = True
+            console.print(f"  [red]✗[/red] {item['source']}: no readable text found, not added (an older copy, if any, is still there)")
+            continue
         console.print(f"  [green]✓[/green] {item['source']}: {item['chunks']} chunks, {item['sections']} sections, {item['tables']} tables")
     console.print(f"\nStored in {result['persist_dir']}")
+    if unreadable:
+        sys.exit(1)
 
 
 @main.command()

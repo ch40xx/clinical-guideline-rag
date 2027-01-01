@@ -38,13 +38,15 @@ def parse_pdf(path: str | Path) -> ParsedPDF:
         for block in blocks:
             if block["type"] == 0:  # text block
                 for line in block["lines"]:
-                    span = line["spans"][0]
-                    text = span["text"].strip()
-                    font_size = span["size"]
-                    is_bold = bool(span["flags"] & 2)
+                    spans = [s for s in line["spans"] if s["text"].strip()]
+                    if not spans:
+                        continue
+                    text = "".join(s["text"] for s in line["spans"]).strip()
+                    font_size = max(s["size"] for s in spans)
+                    is_bold = all(s["flags"] & fitz.TEXT_FONT_BOLD for s in spans)
 
                     if _is_heading(font_size, is_bold, text):
-                        if current_section.text.strip():
+                        if current_section.heading or current_section.text.strip():
                             current_section.page_end = page_num
                             pdf.sections.append(current_section)
                         level = _heading_level(font_size)
@@ -71,7 +73,7 @@ def parse_pdf(path: str | Path) -> ParsedPDF:
                 )
             )
 
-    if current_section.text.strip():
+    if current_section.heading or current_section.text.strip():
         current_section.page_end = doc.page_count
         pdf.sections.append(current_section)
 
